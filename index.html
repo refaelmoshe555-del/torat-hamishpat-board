@@ -268,8 +268,9 @@ let S = null;   // persisted state
 let list = [];  // current filtered order (ids)
 let perm = null, permFor = null; // option order for the shown question
 
+const BANKV = QS.length+':'+QS.reduce((a,q)=>a+q.id,0);
 function fresh(){
-  return {ans:{}, f:{topics:TOPICS.map(t=>t.id), diffs:[1,2,3,4], status:'all', kind:'all', mix:true}, list:null, pos:0};
+  return {bank:BANKV, ans:{}, f:{topics:TOPICS.map(t=>t.id), diffs:[1,2,3,4], status:'all', kind:'all', mix:true}, list:null, pos:0};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -754,8 +755,10 @@ function start(hot){
       if(['all','un','ok','bad'].includes(f.status)) S.f.status=f.status;
       if(['all','case'].includes(f.kind)) S.f.kind=f.kind;
       if(typeof f.mix==='boolean') S.f.mix=f.mix; }
-    if(Array.isArray(st.list)) S.list=st.list.filter(id=>byId[id]);
-    if(typeof st.pos==='number') S.pos=st.pos;
+    if(st.bank===BANKV){
+      if(Array.isArray(st.list)) S.list=st.list.filter(id=>byId[id]);
+      if(typeof st.pos==='number') S.pos=st.pos;
+    }
   }
   list = (S.list && S.list.length) ? S.list : buildList();
   S.list=list; save();
