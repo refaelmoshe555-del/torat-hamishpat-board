@@ -555,7 +555,7 @@ function active(){ return peerList().filter(p=>!p.left); }
 
 function applyMsg(m){
   const P=R.peers, nm=cleanName(m.n);
-  if(nm && m.t!=='ping' && m.t!=='pong'){ const p=P[m.f]||(P[m.f]={name:nm,pos:0,ps:-1,left:true,host:false}); p.name=nm; }
+  if(nm && m.t!=='ping' && m.t!=='pong'){ const p=P[m.f]||(P[m.f]={name:nm,pos:0,ps:-1,left:m.t!=='ans',host:false}); p.name=nm; }
   switch(m.t){
     case 'p': { const p=P[m.f]; if(p && m.s>p.ps){ p.ps=m.s; p.pos=Math.max(0,+m.pos||0); p.left=!!m.left; p.host=!!m.h; } break; }
     case 'cfg': if(!R.cfg && Array.isArray(m.list)){ const list=m.list.filter(id=>byId[id]); if(list.length) R.cfg={list, by:m.f, desc:String(m.desc||'').slice(0,300)}; } break;
@@ -713,7 +713,7 @@ function rPerm(qid){ return seededPerm(R.code+':'+qid); }
 function revealed(qid){
   if(R.rev[qid]) return true;
   const a=R.ans[qid]||{}; const act=active();
-  return act.length>0 && act.every(p=>p.id in a);
+  return act.length>=2 && act.every(p=>p.id in a);
 }
 let rRaf=0;
 function rRender(){ if(rRaf) return; rRaf=requestAnimationFrame(()=>{ rRaf=0; rDraw(); }); }
@@ -737,7 +737,7 @@ function rDraw(){
   const Q=$('rQ'); Q.replaceChildren();
   $('rPrev').disabled=!qid||pos===0; $('rNext').disabled=!qid||pos>=list.length-1;
   if(!qid){ Q.append(el('div','empty','ממתין לנתוני החדר…')); rScore(); return; }
-  const q=byId[qid], rv=revealed(qid), mine=a[R.id], locked=R.id in a;
+  const q=byId[qid], mine=a[R.id], locked=R.id in a, open=revealed(qid), rv=open&&locked;
   const head=el('div','qhead'); head.append(el('span',null,'שאלה '+(pos+1)+' מתוך '+list.length));
   const hr=el('span'); hr.append(el('span','pill','קושי: '+DIFF[q.d])); head.append(hr); Q.append(head);
   const qb=el('div','qbar'); const qi=el('i'); qi.style.width=Math.round((pos+1)*100/list.length)+'%'; qb.append(qi); Q.append(qb);
@@ -765,8 +765,8 @@ function rDraw(){
   if(!rv){
     if(!locked){ const lb=el('button','btn lockbtn','נעילה'); lb.disabled=typeof sel!=='number'; lb.onclick=()=>{ if(typeof R.picks[qid]==='number') rsend({t:'ans', q:qid, pk:R.picks[qid]}); }; act.append(lb); }
     const wait=active().filter(p=>!(p.id in a)).map(p=>p.name);
-    act.append(el('span','small', locked ? ('ננעלת. ממתינים ל: '+(wait.join(', ')||'—')) : 'בחר תשובה ולחץ "נעילה". התשובות ייחשפו כשכולם יינעלו.'));
-    const mr=el('button','btn','חשיפה ידנית'); mr.onclick=()=>rsend({t:'rev', q:qid}); act.append(el('span','sp'), mr);
+    act.append(el('span','small', locked ? ('ננעלת. ממתינים ל: '+(wait.join(', ')||'—')) : open ? 'התשובות כבר נחשפו לאחרים. בחר ונעל כדי לראות אותן.' : (active().length<2?'ממתינים למשתתף נוסף. ':'')+'בחר תשובה ולחץ "נעילה". התשובות ייחשפו רק כשכל המשתתפים יינעלו.'));
+    if(!open){ const mr=el('button','btn','חשיפה ידנית'); mr.onclick=()=>rsend({t:'rev', q:qid}); act.append(el('span','sp'), mr); }
     Q.append(act);
   } else {
     Q.append(el('div','verdict '+(mine===q.a?'ok':(typeof mine==='number'?'bad':'')), typeof mine!=='number'?'לא ענית על שאלה זו.':mine===q.a?'תשובה נכונה':'תשובה שגויה. התשובה הנכונה מסומנת בירוק.'));
