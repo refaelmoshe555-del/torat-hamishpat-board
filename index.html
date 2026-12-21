@@ -10,18 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f1;--card:#ffffff;--ink:#1d2330;--muted:#5d6472;--line:#dcd9d0;
-  --accent:#1f4e79;--accent-soft:#e6eef6;--ok:#1d6b3a;--ok-soft:#e5f2e9;--bad:#a12a2a;--bad-soft:#f8e6e4;--lock:#6b4f12;--lock-soft:#f5eedb;
+  --bg:#eef2f4;--card:#ffffff;--ink:#121212;--muted:#55606a;--line:#d5dde2;
+  --accent:#2e6f8e;--accent-soft:#e3ecf0;--band:#1c3f52;--band-ink:#ffffff;--ok:#1d6b3a;--ok-soft:#e5f2e9;--bad:#a12a2a;--bad-soft:#f8e6e4;--lock:#6b4f12;--lock-soft:#f5eedb;
   --radius:10px;
 }
 [data-theme="dark"]{
-  --bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--muted:#a3a9b5;--line:#343b47;
-  --accent:#8db8e3;--accent-soft:#22313f;--ok:#7cc896;--ok-soft:#1d3226;--bad:#ee9590;--bad-soft:#3a2222;--lock:#e2c27a;--lock-soft:#3a321d;
+  --bg:#10191e;--card:#17232a;--ink:#e9eef1;--muted:#a2b0b9;--line:#2c3b44;
+  --accent:#7fb8d4;--accent-soft:#1d313c;--band:#0b2230;--band-ink:#e9eef1;--ok:#7cc896;--ok-soft:#1d3226;--bad:#ee9590;--bad-soft:#3a2222;--lock:#e2c27a;--lock-soft:#3a321d;
 }
 @media (prefers-color-scheme: dark){
   [data-theme="none"]{
-    --bg:#14171d;--card:#1d222b;--ink:#e8e9ec;--muted:#a3a9b5;--line:#343b47;
-    --accent:#8db8e3;--accent-soft:#22313f;--ok:#7cc896;--ok-soft:#1d3226;--bad:#ee9590;--bad-soft:#3a2222;--lock:#e2c27a;--lock-soft:#3a321d;
+    --bg:#10191e;--card:#17232a;--ink:#e9eef1;--muted:#a2b0b9;--line:#2c3b44;
+    --accent:#7fb8d4;--accent-soft:#1d313c;--band:#0b2230;--band-ink:#e9eef1;--ok:#7cc896;--ok-soft:#1d3226;--bad:#ee9590;--bad-soft:#3a2222;--lock:#e2c27a;--lock-soft:#3a321d;
   }
 }
 *{box-sizing:border-box}
@@ -116,15 +116,64 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
   .kpis{grid-template-columns:repeat(2,1fr)}
   .nav .sp{flex-basis:100%;height:0}
 }
+
+/* ---- v2 look ---- */
+body{font-size:16.5px}
+.top{background:var(--band);color:var(--band-ink)}
+.topin{max-width:860px;margin:0 auto;padding:22px 16px 12px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.brand h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;font-weight:700;color:var(--band-ink)}
+.brand .sub{color:var(--band-ink);opacity:.75;font-size:.92rem}
+.overall{min-width:220px;flex:0 1 280px}
+.ovtxt{font-size:.9rem;opacity:.9;margin-bottom:5px}
+.ovbar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
+.ovbar i{display:block;height:100%;width:0;background:#9fd3ea;transition:width .3s}
+.top .tabs{max-width:860px;margin:0 auto;padding:0 10px;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.top .tab{background:transparent;border:none;border-radius:0;color:var(--band-ink);opacity:.75;padding:10px 14px;border-bottom:3px solid transparent;white-space:nowrap;min-height:46px}
+.top .tab:hover{opacity:1}
+.top .tab[aria-selected="true"]{background:transparent;color:var(--band-ink);opacity:1;border-bottom-color:#9fd3ea;font-weight:700}
+.wrap{padding-top:22px}
+.card{border-radius:14px;padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 18px rgba(20,50,70,.06)}
+.btn{border-radius:10px;font-weight:500;padding:9px 18px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .btn.primary{color:#0b1a22}
+.btn:hover:not(:disabled){filter:brightness(.97)}
+.qhead{margin-bottom:6px}
+.qbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:0 0 16px}
+.qbar i{display:block;height:100%;background:var(--accent)}
+.stem{font-size:1.15rem;line-height:1.65;margin:0 0 18px}
+.opts{gap:10px}
+.opt{padding:12px 14px;border-radius:12px;border-width:1.5px;transition:border-color .15s,background .15s;line-height:1.55}
+.opt .let{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-size:.9rem;color:var(--muted);flex:0 0 30px}
+.opt:hover:not(:disabled) .let{border-color:var(--accent);color:var(--accent)}
+.opt.sel .let{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right .let{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong .let{background:var(--bad);border-color:var(--bad);color:#fff}
+.why{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+.verdict{border-radius:10px;padding:10px 14px;margin:16px 0 4px}
+.verdict.ok{background:var(--ok-soft)}
+.verdict.bad{background:var(--bad-soft)}
+.meta{background:var(--accent-soft);border:none;border-radius:10px;padding:10px 14px;margin-top:10px}
+.nav{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.keys{display:none;color:var(--muted);font-size:.82rem;margin-top:10px}
+@media (hover:hover) and (min-width:700px){.keys{display:block}}
+kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:.8rem;background:var(--card)}
+.pill{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.kpi{border-radius:12px;background:var(--accent-soft);border:none}
+.kpi .v{color:var(--accent)}
+fieldset{border-radius:12px}
+.lobby .card{box-shadow:none;border:1px solid var(--line)}
+.peer{border-radius:10px;background:var(--bg)}
+.peer.me{background:var(--accent-soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:520px){.topin{padding:16px 12px 8px}.card{padding:16px}.stem{font-size:1.06rem}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>לוח תרגול – תורת המשפט</h1>
-    <span class="sub" id="hdrStat"></span>
-  </header>
-
+<div class="top">
+  <div class="topin">
+    <div class="brand"><h1>לוח תרגול – תורת המשפט</h1><span class="sub">הכנה למבחן האמריקאי · 4 יחידות הסילבוס</span></div>
+    <div class="overall"><div class="ovtxt" id="hdrStat"></div><div class="ovbar" aria-hidden="true"><i id="hdrBar"></i></div></div>
+  </div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tab-practice" aria-selected="true" data-panel="practice">תרגול</button>
     <button class="tab" role="tab" id="tab-filters" aria-selected="false" data-panel="filters">בחירת שאלות</button>
@@ -132,6 +181,8 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
     <button class="tab" role="tab" id="tab-backup" aria-selected="false" data-panel="backup">גיבוי ושחזור</button>
     <button class="tab" role="tab" id="tab-room" aria-selected="false" data-panel="room">תרגול משותף</button>
   </div>
+</div>
+<div class="wrap">
 
   <section class="panel on card" id="panel-practice" aria-live="polite"></section>
 
@@ -305,6 +356,7 @@ function renderPractice(){
   right.append(el('span','pill','קושי: '+DIFF[q.d]));
   if(a&&a.l){ right.append(' ', el('span','pill lock','נעולה')); }
   head.append(left,right); P.append(head);
+  const qb=el('div','qbar'); const qi=el('i'); qi.style.width=Math.round((S.pos+1)*100/list.length)+'%'; qb.append(qi); P.append(qb);
 
   P.append(el('div','stem',q.q));
   const ul=el('ul','opts');
@@ -352,6 +404,7 @@ function renderPractice(){
   nav.append(j);
   P.append(nav);
   if(a && !a.l) P.append(el('div','small','אפשר לבחור תשובה אחרת עד שלוחצים על "נעילה סופית".'));
+  const kh=el('div','keys'); kh.append('קיצורים: ',el('kbd',null,'1'),'–',el('kbd',null,'4'),' בחירת תשובה · ',el('kbd',null,'Enter'),' לשאלה הבאה · ',el('kbd',null,'←'),' ',el('kbd',null,'→'),' ניווט'); P.append(kh);
 }
 function answer(q,oi){
   const prev=S.ans[q.id];
@@ -408,6 +461,7 @@ function renderStats(){
 function renderHeader(){
   const ids=Object.keys(S.ans); const ok=ids.filter(id=>S.ans[id].ok).length;
   $('hdrStat').textContent='נענו '+ids.length+' מתוך '+QS.length+(ids.length?' · '+Math.round(ok*100/ids.length)+'% הצלחה':'');
+  $('hdrBar').style.width=Math.round(ids.length*100/QS.length)+'%';
 }
 
 /* ---------- backup ---------- */
@@ -462,6 +516,9 @@ function wire(){
   document.addEventListener('keydown',e=>{
     if(!$('panel-practice').classList.contains('on')) return;
     const tag=(e.target.tagName||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select') return;
+    const ki='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'אבגד'.indexOf(e.key);
+    if(ki>=0 && !e.ctrlKey && !e.metaKey && !e.altKey){ const b=document.querySelectorAll('#panel-practice .opt')[ki]; if(b&&!b.disabled){ b.click(); e.preventDefault(); } return; }
+    if(e.key==='Enter' && tag==='body'){ if(S.ans[list[S.pos]]){ go(S.pos+1); e.preventDefault(); } return; }
     if(e.key==='ArrowLeft') go(S.pos+1);
     if(e.key==='ArrowRight') go(S.pos-1);
   });
@@ -683,6 +740,7 @@ function rDraw(){
   const q=byId[qid], rv=revealed(qid), mine=a[R.id], locked=R.id in a;
   const head=el('div','qhead'); head.append(el('span',null,'שאלה '+(pos+1)+' מתוך '+list.length));
   const hr=el('span'); hr.append(el('span','pill','קושי: '+DIFF[q.d])); head.append(hr); Q.append(head);
+  const qb=el('div','qbar'); const qi=el('i'); qi.style.width=Math.round((pos+1)*100/list.length)+'%'; qb.append(qi); Q.append(qb);
   Q.append(el('div','stem',q.q));
   const ul=el('ul','opts');
   const sel=locked?mine:R.picks[qid];
