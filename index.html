@@ -659,6 +659,11 @@ function rEnter(code,name,id,host,seq){
 function rHello(room){
   if(R!==room) return;
   const others=active().filter(p=>p.id!==R.id);
+  if(!R.hello){
+    const mine=Object.values(R.ans).some(a=>R.id in a);
+    const same=others.find(p=>p.name===R.name);
+    if(same && !mine){ R.id=same.id; R.host=!!same.host; R.seq=Math.max(R.seq||0, same.ps||0); rsave(); return rHello(room); }
+  }
   if(!R.hello && others.length>=MAXP){ rLeaveLocal(); $('rLobbyMsg').textContent='החדר מלא (4 משתתפים לכל היותר).'; return; }
   if(!R.cfg && !R.host) rBanner('info','עדיין לא התקבלו נתוני החדר. ודא שהקוד נכון. ממתין…');
   R.hello=true; R.sentPos=R.nav.pos; rsend({t:'p', pos:R.nav.pos, h:R.host});
@@ -681,7 +686,8 @@ function rJoin(){
   if(code.length<4){ m.textContent='הזן קוד חדר (אותיות לטיניות קטנות וספרות).'; $('rCode').focus(); return; }
   if(!name){ m.textContent='הזן שם.'; $('rNameJ').focus(); return; }
   m.textContent='';
-  rEnter(code,name,newId(),false,0);
+  const st=rload();
+  if(st && st.code===code && st.id) rEnter(code,name,st.id,st.host,st.seq); else rEnter(code,name,newId(),false,0);
 }
 function rLeaveLocal(){ rDisconnect(); R=null; rclear(); rLobby(); }
 function rLeave(){ if(!R) return; const room=R; rsend({t:'p', pos:R.nav.pos, left:true, h:R.host}).finally(()=>{ if(R===room) rLeaveLocal(); }); }
@@ -818,10 +824,14 @@ function start(hot){
       if(typeof st.pos==='number') S.pos=st.pos;
     }
   }
+  let keepQ=null;
+  if(st && st.bank!==BANKV && Array.isArray(st.list) && typeof st.pos==='number') keepQ=st.list[st.pos];
   list = (S.list && S.list.length) ? S.list : buildList();
+  if(keepQ!=null){ const i=list.indexOf(keepQ); if(i>=0) S.pos=i; }
   S.list=list; save();
   window.claude?.hot?.snapshot?.(()=>S);
   wire(); rWire(); renderHeader(); showTab('practice');
+  const rs=rload(); if(rs && rs.code){ showTab('room'); rEnter(rs.code,rs.name,rs.id,rs.host,rs.seq); }
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
