@@ -558,7 +558,7 @@ function applyMsg(m){
   if(nm && m.t!=='ping' && m.t!=='pong'){ const p=P[m.f]||(P[m.f]={name:nm,pos:0,ps:-1,left:m.t!=='ans',host:false}); p.name=nm; }
   switch(m.t){
     case 'p': { const p=P[m.f]; if(p && m.s>p.ps){ p.ps=m.s; p.pos=Math.max(0,+m.pos||0); p.left=!!m.left; p.host=!!m.h; } break; }
-    case 'cfg': if(!R.cfg && Array.isArray(m.list)){ const list=m.list.filter(id=>byId[id]); if(list.length) R.cfg={list, by:m.f, desc:String(m.desc||'').slice(0,300)}; } break;
+    case 'cfg': if(Array.isArray(m.list)){ const list=m.list.filter(id=>byId[id]); if(!R.cfg){ if(list.length) R.cfg={list, by:m.f, desc:String(m.desc||'').slice(0,300)}; } else if(list.length>R.cfg.list.length && R.cfg.list.every((id,i)=>list[i]===id)){ R.cfg.list=list; } } break;
     case 'nav': { const v=+m.v||0; if(v>R.nav.v || (v===R.nav.v && m.f>R.nav.by)) R.nav={pos:Math.max(0,+m.pos||0), v, by:m.f}; break; }
     case 'ans': { if(!byId[m.q] || typeof m.pk!=='number' || m.pk<0 || m.pk>3) break; const a=R.ans[m.q]||(R.ans[m.q]={}); if(!(m.f in a)) a[m.f]=m.pk; break; }
     case 'rev': if(byId[m.q]) R.rev[m.q]=true; break;
